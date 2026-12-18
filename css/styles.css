@@ -11,3 +11,4 @@
 .form-note.error{color:#ffd1c2}.suggestion-box button:disabled{opacity:.7;cursor:wait}
 .practical-application{margin:16px 0 24px;padding:16px 18px;background:#fff7ed;border:1px solid #f2ddca;border-left:3px solid var(--orange);border-radius:8px}.practical-application h4{margin:0 0 6px;font-size:15px}.practical-application p{margin:0;color:#594b3d}
 
+.toc-subitems{margin:0 0 6px 8px;padding-left:10px;border-left:1px solid var(--line)}.toc .toc-chapter{font-size:12px;padding:3px 0 3px 4px}
