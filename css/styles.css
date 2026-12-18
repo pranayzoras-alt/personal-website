@@ -14,3 +14,4 @@
 .toc-subitems{margin:0 0 6px 8px;padding-left:10px;border-left:1px solid var(--line)}.toc .toc-chapter{font-size:12px;padding:3px 0 3px 4px}
 .chapter-summary[id]{scroll-margin-top:100px}
 .buy-book{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:40px 0 16px;padding:26px 28px;background:#fff7ed;border:1px solid #f2ddca;border-radius:14px}.buy-book h2{margin:4px 0 8px;font:700 27px Georgia}.buy-book p{margin:0;color:#594b3d}.buy-book-links{display:flex;flex-wrap:wrap;gap:10px}.buy-book-empty{padding:10px 14px;background:#fff;border:1px solid #f2ddca;border-radius:8px;font-size:14px}@media(max-width:650px){.buy-book{align-items:flex-start;flex-direction:column;padding:22px}}
+.buy-book-copy{flex:1}.buy-book-cover{flex:0 0 120px}.buy-book-cover .cover{height:180px;background:transparent}.buy-book-cover .cover span{width:108px;height:145px}.buy-book-copy .buy-book-empty{display:inline-block;margin-top:14px}
