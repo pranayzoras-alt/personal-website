@@ -12,6 +12,7 @@
 .practical-application{margin:16px 0 24px;padding:16px 18px;background:#fff7ed;border:1px solid #f2ddca;border-left:3px solid var(--orange);border-radius:8px}.practical-application h4{margin:0 0 6px;font-size:15px}.practical-application p{margin:0;color:#594b3d}
 
 .toc-subitems{margin:0 0 6px 8px;padding-left:10px;border-left:1px solid var(--line)}.toc .toc-chapter{font-size:12px;padding:3px 0 3px 4px}
+.card .coming-soon{display:inline-block;margin-top:10px;padding:9px 13px;border:1px solid #f2ddca;border-radius:8px;background:#fff7ed;color:#794012;font-size:13px;font-weight:700}
 .article section[id],.chapter-summary[id]{scroll-margin-top:100px}
 @media(min-width:651px){.toc{max-height:calc(100vh - 116px);overflow-y:auto}}
 .buy-book{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:40px 0 16px;padding:26px 28px;background:#fff7ed;border:1px solid #f2ddca;border-radius:14px}.buy-book h2{margin:4px 0 8px;font:700 27px Georgia}.buy-book p{margin:0;color:#594b3d}.buy-book-links{display:flex;flex-wrap:wrap;gap:10px}.buy-book-empty{padding:10px 14px;background:#fff;border:1px solid #f2ddca;border-radius:8px;font-size:14px}@media(max-width:650px){.buy-book{align-items:flex-start;flex-direction:column;padding:22px}}
