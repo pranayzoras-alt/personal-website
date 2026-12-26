@@ -563,7 +563,7 @@ function bookPage(b){
     document.title = `${b.title} — Coming Soon | GoThroughBooks`;
     return `<section class="wrap page-hero"><span class="eyebrow">Coming Soon</span><h1>${b.title}</h1><p class="muted">By ${b.author}</p><a class="btn" href="/explore">Explore Books</a></section>`;
   }
-  document.title=`${b.title} Summary by ${b.author} | GoThroughBooks`;let rel=books.filter(x=>x.slug!==b.slug&&x.categories.some(c=>b.categories.includes(c)));const route=summaryPath(b);const chapterLinks=(b.chapters||[]).map((chapter,index)=>`<a class="toc-chapter" href="${route}" data-section="chapter-${index+1}">${b.sectionLabel||'Chapter'} ${index+1}</a>`).join('');const chapterToc=`<a href="${route}" data-section="chapters">Chapter-wise Summary</a>${chapterLinks?`<div class="toc-subitems">${chapterLinks}</div>`:''}`;const introduction=b.introduction||"<p>"+escapeHtml(b.desc)+"</p>";const aboutLink=`<a href="${route}" data-section="about-book">About the Book</a>`;const introLink=`<a href="${route}" data-section="intro">Introduction</a>`;const aboutSection=`<section id="about-book"><h2>About the Book</h2><p class="muted">${b.aboutBook||'Book background and context will be added here.'}</p></section>`;const introSection=`<section id="intro"><h2>Introduction</h2>${introduction}</section>`;const sectionOrder=aboutSection+introSection;const tocOrder=aboutLink+introLink;return `<div class="wrap page-hero"><div class="muted"><a href="/">Home</a> / <a href="/category/${encodeURIComponent(b.categories[0])}">${b.categories[0]}</a> / ${summaryTitle(b)}</div></div><section class="wrap article-layout"><aside class="toc"><b>On this page</b>${tocOrder}${chapterToc}<a href="${route}" data-section="buy-book">Buy the Book</a></aside><article class="article"><span class="eyebrow">${b.categories.join(' · ')}</span><h1>${summaryTitle(b)}</h1><p class="muted">By ${b.author}</p>${cover(b)}${sectionOrder}<section id="chapters"><h2>Chapter-wise Summary</h2>${chapterSummaries(b)}</section>${buyBookSection(b)}</article></section><section class="section wrap"><div class="section-head"><h2>Related summaries</h2></div><div class="grid">${rel.length?rel.map(card).join(''):'<p class="muted">More related books coming soon.</p>'}</div></section>`}
+  document.title=`${b.title} Summary by ${b.author} | GoThroughBooks`;let rel=books.filter(x=>x.slug!==b.slug&&x.categories.some(c=>b.categories.includes(c)));const route=summaryPath(b);const chapterLinks=(b.chapters||[]).map((chapter,index)=>`<a class="toc-chapter" href="${route}" data-section="chapter-${index+1}">${b.sectionLabel||'Chapter'} ${index+1}</a>`).join('');const chapterToc=`<a href="${route}" data-section="chapters">Chapter-wise Summary</a>${chapterLinks?`<div class="toc-subitems">${chapterLinks}</div>`:''}`;const introduction=b.introduction||"<p>"+escapeHtml(b.desc)+"</p>";const introLink=`<a href="${route}" data-section="intro">Introduction</a>`;const introSection=`<section id="intro"><h2>Introduction</h2>${introduction}</section>`;return `<div class="wrap page-hero"><div class="muted"><a href="/">Home</a> / <a href="/category/${encodeURIComponent(b.categories[0])}">${b.categories[0]}</a> / ${summaryTitle(b)}</div></div><section class="wrap article-layout"><aside class="toc"><b>On this page</b>${introLink}${chapterToc}<a href="${route}" data-section="buy-book">Buy the Book</a></aside><article class="article"><span class="eyebrow">${b.categories.join(' · ')}</span><h1>${summaryTitle(b)}</h1><p class="muted">By ${b.author}</p>${cover(b)}${introSection}<section id="chapters"><h2>Chapter-wise Summary</h2>${chapterSummaries(b)}</section>${buyBookSection(b)}</article></section><section class="section wrap"><div class="section-head"><h2>Related summaries</h2></div><div class="grid">${rel.length?rel.map(card).join(''):'<p class="muted">More related books coming soon.</p>'}</div></section>`}
 const localFile = location.protocol === 'file:';
 const app = document.getElementById('app');
 let currentBook = null;
@@ -631,7 +631,7 @@ function render() {
       app.innerHTML = `<div class="wrap page-hero"><span class="eyebrow">The library</span><h1>Explore book summaries</h1></div><section class="section wrap"><div class="grid">${books.map(card).join('')}</div></section>`;
     } else if (route === 'privacy' || route === 'terms') {
       document.title = (route === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions') + ' | GoThroughBooks';
-      app.innerHTML = `<div class="wrap page-hero"><h1>${route==='privacy'?'Privacy Policy':'Terms and Conditions'}</h1><p class="muted">Policy details will be published before this site collects or processes subscriber data.</p></div>`;
+      app.innerHTML = route === 'privacy' ? privacyPage() : termsPage();
     } else app.innerHTML = notFound();
   }
   if (localFile) {
@@ -674,3 +674,222 @@ render();
 document.addEventListener('submit',async e=>{if(e.target.id==='suggestion-form'){e.preventDefault();const form=e.target,button=form.querySelector('button'),status=form.querySelector('.form-note');button.disabled=true;button.textContent='Sending…';status.textContent='Sending your suggestion…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Submission failed');form.reset();status.textContent='Thanks! Your suggestion has been submitted.';status.classList.remove('error');}catch(error){status.textContent='We could not submit your suggestion. Please try again.';status.classList.add('error');}finally{button.disabled=false;button.textContent='Send suggestions';}}});
 document.addEventListener('submit',e=>{if(e.target.id==='newsletter'){e.preventDefault();e.target.innerHTML='<p>Thanks for your interest. Newsletter signup will be enabled when the mailing service is connected.</p>'}});
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function privacyPage() {
+  return `<article class="wrap page-hero policy-page">
+    <h1>Privacy Policy</h1>
+    <p>At GoThroughBooks, your privacy matters. This Privacy Policy explains what information we collect, how we use it and the choices you have regarding your personal information when you visit our website.</p>
+    <h2>1. Information We Collect</h2>
+    <h3>Information You Provide</h3>
+    <p>When you submit a suggestion or contact us through our website, we collect the following information:</p>
+    <ul>
+      <li>Name (required)</li>
+      <li>Email address (optional)</li>
+      <li>Message or suggestion (required)</li>
+    </ul>
+    <p>You can browse our website and read book summaries without creating an account or providing personal information through a form.</p>
+    <h3>Information Collected Automatically</h3>
+    <p>When you visit our website, certain technical and usage information may be collected automatically through our hosting and analytics services, depending on your privacy preferences.</p>
+    <p>This information may include:</p>
+    <ul>
+      <li>IP address</li>
+      <li>Browser type and version</li>
+      <li>Device type and operating system</li>
+      <li>Approximate geographical location</li>
+      <li>Pages visited</li>
+      <li>Time spent on pages</li>
+      <li>Referring websites</li>
+      <li>Clicks, scrolling behaviour and other website interactions</li>
+    </ul>
+    <h2>2. How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Respond to your suggestions and enquiries.</li>
+      <li>Request clarification regarding submitted feedback when necessary.</li>
+      <li>Improve the quality of our content.</li>
+      <li>Understand how visitors interact with our website.</li>
+      <li>Improve website performance and user experience.</li>
+      <li>Maintain the security and functionality of our website.</li>
+    </ul>
+    <p>We do not use your email address to send promotional emails, advertisements or newsletters.</p>
+    <p>Where applicable, we rely on your consent for optional analytics and on our legitimate interests in responding to enquiries, maintaining website security and operating the website, subject to applicable privacy laws.</p>
+    <h2>3. Cookies and Tracking Technologies</h2>
+    <p>GoThroughBooks uses cookies and similar technologies to understand website usage and improve your browsing experience.</p>
+    <p>Cookies are small files stored on your device when you visit a website.</p>
+    <p>We may use the following types of cookies.</p>
+    <h3>Essential Cookies</h3>
+    <p>These cookies support necessary website functions, security and the storage of your privacy preferences.</p>
+    <h3>Analytics Cookies</h3>
+    <p>These cookies help us understand how visitors use our website, which pages they visit and how we can improve their experience.</p>
+    <p>You can accept, reject or manage non-essential cookies through our cookie consent banner. You can also change your preferences at any time through the Cookie Settings option on our website.</p>
+    <p>You may additionally manage or delete cookies through your browser settings.</p>
+    <p>Rejecting analytics cookies will not prevent you from accessing our book summaries.</p>
+    <h2>4. Third-Party Services</h2>
+    <p>We use the following third-party services to understand and improve our website's performance.</p>
+    <h3>Google Analytics 4</h3>
+    <p>We use Google Analytics 4 to understand website traffic, visitor engagement, traffic sources and content performance.</p>
+    <p>Google Analytics may use cookies and similar technologies to collect information about your interactions with our website.</p>
+    <p>For more information, please visit <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+    <h3>Google Search Console</h3>
+    <p>We use Google Search Console to monitor how our website performs in Google Search. It provides information about search queries, impressions, clicks and website visibility.</p>
+    <h3>Microsoft Clarity</h3>
+    <p>We use Microsoft Clarity to understand how visitors interact with our website through heatmaps, session recordings and behavioural analytics.</p>
+    <p>These tools help us identify navigation difficulties, understand reading behaviour and improve our website's design and usability.</p>
+    <p>Microsoft may collect and process website interaction data through cookies and similar tracking technologies.</p>
+    <p>For more information, please visit the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</p>
+    <h3>Website Hosting and Email Services</h3>
+    <p>Our website hosting and email service providers may process technical information and messages submitted through our contact form to support website operations, communication and security.</p>
+    <h2>5. Information Sharing</h2>
+    <p>We do not sell or rent your personal information to third parties.</p>
+    <p>We may share or make information available in the following circumstances:</p>
+    <ul>
+      <li>With service providers that support website hosting, analytics and email communication.</li>
+      <li>When required by applicable laws or valid legal requests.</li>
+      <li>When reasonably necessary to protect the security, rights or safety of our website and its visitors.</li>
+    </ul>
+    <p>We do not share your submitted contact details with third parties for promotional purposes.</p>
+    <h2>6. Data Retention</h2>
+    <p>We retain suggestions, enquiries and associated contact information for as long as reasonably necessary to respond to messages, review feedback and improve our website.</p>
+    <p>We periodically review stored information and remove personal information that is no longer necessary, subject to any applicable legal obligations.</p>
+    <p>Information collected through third-party analytics services is retained according to their respective retention policies and our configured settings.</p>
+    <h2>7. Data Security</h2>
+    <p>We take reasonable measures to protect personal information against unauthorised access, misuse, loss or disclosure.</p>
+    <p>However, no method of transmitting or storing information electronically is completely secure. Therefore, we cannot guarantee absolute security.</p>
+    <h2>8. International Data Processing</h2>
+    <p>GoThroughBooks is operated from Nepal and is accessible to visitors worldwide.</p>
+    <p>Some of our third-party service providers may process or store information in countries outside your country of residence. These countries may have different data protection laws.</p>
+    <p>Where required, applicable safeguards must be used when transferring personal information internationally.</p>
+    <h2>9. Children's Privacy</h2>
+    <p>GoThroughBooks provides educational and informational content for a general audience.</p>
+    <p>Children are encouraged to seek guidance from a parent or guardian before submitting personal information through our website.</p>
+    <p>If you are a parent or guardian and believe that your child has provided personal information without appropriate authorisation, please contact us so that we can review the situation and take appropriate action, including deleting the information where necessary.</p>
+    <h2>10. External Links</h2>
+    <p>Our website may contain links to third-party websites, including online bookstores, social media platforms and other external resources.</p>
+    <p>We are not responsible for the privacy practices or content of these external websites. We encourage you to review their privacy policies before providing personal information.</p>
+    <h2>11. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy to reflect changes in our website, services or applicable legal requirements.</p>
+    <p>Any changes will be published on this page with a revised date. Where required, we will provide additional notice or request renewed consent.</p>
+    <h2>12. Contact Us</h2>
+    <p>If you have any questions, concerns or requests regarding this Privacy Policy or the handling of your personal information, please contact us.</p>
+    <p>GoThroughBooks</p>
+    <p>Email: <a href="mailto:gothroughbooks@pranayrajbhandari.com.np">gothroughbooks@pranayrajbhandari.com.np</a></p>
+  </article>`;
+}
+
+function termsPage() {
+  return `<article class="wrap page-hero policy-page">
+    <h1>Terms and Conditions</h1>
+    <p>Welcome to GoThroughBooks.</p>
+    <p>These Terms and Conditions govern your access to and use of <a href="https://pranayrajbhandari.com.np">https://pranayrajbhandari.com.np</a></p>
+    <p>By accessing or using this website, you agree to these Terms and Conditions. If you do not agree with them, please discontinue using the website.</p>
+    <h2>1. About GoThroughBooks</h2>
+    <p>GoThroughBooks is a personal educational website that provides free book summaries in simple English.</p>
+    <p>Our purpose is to help readers understand the ideas, concepts and messages presented in nonfiction books and make learning more accessible.</p>
+    <p>All book summaries are based on our own reading, understanding and interpretation of the featured books.</p>
+    <h2>2. Use of the Website</h2>
+    <p>You are welcome to access and use our website for lawful, personal and educational purposes.</p>
+    <p>When using our website, you agree that you will not:</p>
+    <ul>
+      <li>Use the website for unlawful or harmful activities.</li>
+      <li>Attempt to gain unauthorised access to our website or its systems.</li>
+      <li>Interfere with the website's security, functionality or availability.</li>
+      <li>Submit spam, misleading information or harmful content through our contact form.</li>
+      <li>Use our content in a manner that violates applicable intellectual property rights.</li>
+    </ul>
+    <h2>3. Intellectual Property and Copyright</h2>
+    <p>Unless otherwise stated, the original written content, explanations, website design and other original materials created by GoThroughBooks are protected under applicable intellectual property laws to the extent that they qualify for protection.</p>
+    <p>The original books, their content, trademarks and other protected materials remain the property of their respective authors, publishers and copyright holders.</p>
+    <p>GoThroughBooks does not claim ownership of the original books or their protected content.</p>
+    <p>Book summaries are independently written using our own words and understanding. References to ideas, concepts, stories and examples from books are included for educational and explanatory purposes.</p>
+    <p>Illustrations displayed alongside book summaries are intended for visual representation and should not be interpreted as official book covers or publisher-approved artwork.</p>
+    <h2>4. Sharing and Reusing Our Content</h2>
+    <p>We welcome readers to share links to our website and individual book summaries through social media, messaging platforms, educational resources and other appropriate channels.</p>
+    <p>You may:</p>
+    <ul>
+      <li>Read our content for personal and educational purposes.</li>
+      <li>Share direct links to our website.</li>
+      <li>Recommend our book summaries to others.</li>
+    </ul>
+    <p>Unless permitted by applicable law, you must obtain prior written permission before:</p>
+    <ul>
+      <li>Copying or republishing our written content on another website.</li>
+      <li>Reproducing or distributing our summaries.</li>
+      <li>Translating or modifying our content for redistribution.</li>
+      <li>Using our original content for commercial purposes.</li>
+      <li>Selling, licensing or including our summaries in paid products or services.</li>
+    </ul>
+    <p>These restrictions apply to rights held by GoThroughBooks and do not limit any rights or exceptions available under applicable copyright laws.</p>
+    <h2>5. Independent Website and Author Affiliation</h2>
+    <p>GoThroughBooks is an independent website.</p>
+    <p>We are not affiliated with, endorsed by, sponsored by or officially associated with the authors, publishers or copyright holders of the books featured on our website.</p>
+    <p>References to book titles, authors and publishers are made for identification, educational and informational purposes.</p>
+    <p>The summaries reflect our understanding of the books and should not be interpreted as official statements from their authors or publishers.</p>
+    <h2>6. Accuracy of Information</h2>
+    <p>We make reasonable efforts to ensure that our book summaries accurately communicate the ideas and messages presented by the original authors.</p>
+    <p>However, summarising a book involves interpretation and simplification. Differences in understanding, omissions or unintentional errors may occur.</p>
+    <p>We do not guarantee that every piece of information on our website is complete, accurate or up to date.</p>
+    <p>Readers are encouraged to form their own opinions and independently verify information when necessary.</p>
+    <h2>7. Educational and Professional Disclaimer</h2>
+    <p>All content published on GoThroughBooks is provided for general educational and informational purposes.</p>
+    <p>Some books featured on our website may discuss topics such as:</p>
+    <ul>
+      <li>Personal finance and investing</li>
+      <li>Business and entrepreneurship</li>
+      <li>Health and well-being</li>
+      <li>Psychology and human behaviour</li>
+      <li>Personal development</li>
+      <li>Relationships and communication</li>
+    </ul>
+    <p>The information presented in our summaries does not constitute professional financial, investment, medical, psychological, legal or other professional advice.</p>
+    <p>Readers should consider their individual circumstances and consult appropriately qualified professionals before making important decisions based on such information.</p>
+    <p>You are responsible for how you interpret and apply the information available on this website.</p>
+    <h2>8. External Links and Book Purchases</h2>
+    <p>GoThroughBooks may provide links to external websites where readers can learn more about or purchase the original books.</p>
+    <p>We do not currently receive affiliate commissions or other financial compensation from these book purchase links.</p>
+    <p>Any purchases made through external websites are transactions between you and the respective third-party seller.</p>
+    <p>We are not responsible for the pricing, availability, quality, delivery, refund policies or services provided by external sellers.</p>
+    <h2>9. User Suggestions and Feedback</h2>
+    <p>We welcome suggestions, book recommendations and constructive feedback from our readers.</p>
+    <p>By submitting a message through our website, you agree that we may use your feedback to improve our content, website and overall user experience.</p>
+    <p>Please avoid submitting confidential, sensitive or copyrighted materials that you do not have permission to share.</p>
+    <p>Personal information submitted through our contact form will be handled according to our <a href="/privacy">Privacy Policy</a>.</p>
+    <h2>10. Website Availability</h2>
+    <p>We aim to keep GoThroughBooks accessible and functioning properly.</p>
+    <p>However, we cannot guarantee uninterrupted access to the website. Temporary interruptions may occur due to maintenance, technical difficulties, hosting issues or circumstances beyond our control.</p>
+    <p>We may update, modify or remove content and website features when necessary.</p>
+    <h2>11. Limitation of Liability</h2>
+    <p>To the extent permitted by applicable law, GoThroughBooks and its owner will not be liable for losses or damages arising from:</p>
+    <ul>
+      <li>Your use of or inability to access the website.</li>
+      <li>Your reliance on information provided in book summaries.</li>
+      <li>Errors or omissions in our content.</li>
+      <li>Decisions made based on information available on our website.</li>
+      <li>Your interactions with third-party websites or services.</li>
+    </ul>
+    <p>Nothing in these Terms and Conditions excludes or limits liability that cannot legally be excluded or limited.</p>
+    <h2>12. Copyright Concerns</h2>
+    <p>GoThroughBooks respects the intellectual property rights of authors, publishers and other copyright holders.</p>
+    <p>If you believe that any content published on our website infringes your intellectual property rights, please contact us with relevant details, including:</p>
+    <ul>
+      <li>Your name and contact information.</li>
+      <li>The copyrighted work concerned.</li>
+      <li>The URL of the relevant content.</li>
+      <li>A description of your concern.</li>
+    </ul>
+    <p>We will review the information provided and take appropriate action where necessary.</p>
+    <h2>13. Privacy Policy</h2>
+    <p>Your use of GoThroughBooks is also subject to our <a href="/privacy">Privacy Policy</a>, which explains how we collect, use and protect personal information.</p>
+    <h2>14. Governing Law</h2>
+    <p>These Terms and Conditions are governed by the applicable laws of Nepal.</p>
+    <p>Any disputes arising from the use of this website shall be subject to the jurisdiction of the competent courts of Nepal, except where applicable laws provide otherwise.</p>
+    <p>Nothing in these Terms and Conditions restricts mandatory legal rights available to visitors under the laws applicable to them.</p>
+    <h2>15. Changes to These Terms and Conditions</h2>
+    <p>We may update these Terms and Conditions to reflect changes in our website, operations or applicable legal requirements.</p>
+    <p>Updated terms will be published on this page with a revised date.</p>
+    <p>We encourage visitors to review this page periodically.</p>
+    <h2>16. Contact Us</h2>
+    <p>If you have any questions, concerns or requests regarding these Terms and Conditions, please contact us.</p>
+    <p>GoThroughBooks</p>
+    <p>Email: <a href="mailto:gothroughbooks@pranayrajbhandari.com.np">gothroughbooks@pranayrajbhandari.com.np</a></p>
+  </article>`;
+}
