@@ -553,10 +553,10 @@ function card(b){
   return `<article class="card">${cover(b)}<div class="card-body"><span class="tag">${b.categories[0]}</span><h3>${summaryTitle(b)}</h3><div class="muted">by ${b.author}</div>${action}</div></article>`}
 function suggestionBox(){return `<section class="section wrap" id="suggestions"><div class="newsletter suggestion-box"><div><h2>Help shape what we read next.</h2><p>Suggest a book, topic, or idea for a future summary.</p></div><form id="suggestion-form" action="https://formspree.io/f/xkjbzzpy" method="POST"><input name="name" placeholder="Your name" aria-label="Your name"><input type="email" name="email" placeholder="Your email (optional)" aria-label="Your email address"><textarea name="suggestion" required maxlength="2000" placeholder="Your suggestion…" aria-label="Your suggestion"></textarea><button class="btn">Send suggestions</button><p class="form-note" role="status">Your suggestion will be emailed to the GoThroughBooks team.</p></form></div></section>`}
 
-function home(){document.title='GoThroughBooks — Read Less. Understand More.';return `<section class="hero"><div class="hero-inner"><div><span class="eyebrow">Ideas worth keeping</span><h1>Book Summaries That Make Learning Easier.</h1><p>Explore free book summaries and understand the key ideas from popular books, one chapter at a time.</p><div class="actions"><a class="btn" href="/explore">Explore Book Summaries</a><a class="btn secondary" href="/categories">Browse Categories</a></div></div><div class="hero-art" role="img" aria-label="An open reading space with a featured book"><div class="book-stack">Ideas<br>for a<br>better<br>every day</div><div class="art-note">A little reading. A lot of perspective.</div></div></div></section><section class="section wrap" id="categories"><div class="section-head"><div><span class="eyebrow">Find your next idea</span><h2>Explore by category</h2></div></div><div class="grid category-grid">${cats.map(c=>`<a class="category" href="/category/${encodeURIComponent(c)}"><i>${icon[c]}</i>${c}</a>`).join('')}</div></section><section class="section wrap" id="explore"><div class="section-head"><div><span class="eyebrow">Reader favorites</span><h2>Popular summaries</h2><p>Start with a book that meets you where you are.</p></div><a href="/explore">View all →</a></div><div class="grid">${books.slice(0,3).map(card).join('')}</div></section><section class="section wrap"><div class="section-head"><div><span class="eyebrow">Fresh perspectives</span><h2>Latest book summaries</h2></div></div><div class="grid">${books.slice().reverse().slice(0,3).map(card).join('')}</div></section><section class="section benefits" id="about"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Learning made useful</span><h2>Why GoThroughBooks?</h2><p>Good ideas deserve to travel beyond the page.</p></div></div><div class="grid">${[['Chapter-wise summaries:','Explore each chapter instead of relying on a brief overview of the entire book.'],['Discover new books:','Find books that match your interests before deciding to read or purchase them.'],['Revisit important ideas:','Refresh your understanding of books you have already read.'],['Learn at your own pace:','Read whenever you want, one chapter at a time.']].map(([h,p])=>`<div class="benefit"><i>✦</i><h3>${h}</h3><p class="muted">${p}</p></div>`).join('')}</div></div></section>${suggestionBox()}`}
-function categoryPage(name){let list=books.filter(b=>b.categories.includes(name));document.title=`${name} Book Summaries | GoThroughBooks`;return `<div class="wrap page-hero"><span class="eyebrow">Browse category</span><h1>${name} Book Summaries</h1><p class="muted">Explore clear, practical ideas from books about ${name.toLowerCase()}.</p></div><section class="section wrap">${list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty"><h2>More summaries are on the way</h2><p>We’re building this collection thoughtfully. Check back soon for new ${name.toLowerCase()} reads.</p><a class="btn" href="/explore">Explore available books</a></div>`}</section>`}
-function categoriesPage(){document.title='Book Summary Categories | GoThroughBooks';return `<div class="wrap page-hero"><span class="eyebrow">Browse categories</span><h1>Explore by category</h1><p class="muted">Choose a subject to browse its available book summaries.</p></div><section class="section wrap"><div class="grid category-grid">${cats.map(c=>`<a class="category" href="/category/${encodeURIComponent(c)}"><i>${icon[c]}</i>${c}</a>`).join('')}</div></section>`}
-function aboutPage(){document.title='About GoThroughBooks';return `<div class="wrap page-hero"><span class="eyebrow">About GoThroughBooks</span>
+function home(){return `<section class="hero"><div class="hero-inner"><div><span class="eyebrow">Ideas worth keeping</span><h1>Book Summaries That Make Learning Easier.</h1><p>Explore free book summaries and understand the key ideas from popular books, one chapter at a time.</p><div class="actions"><a class="btn" href="/explore">Explore Book Summaries</a><a class="btn secondary" href="/categories">Browse Categories</a></div></div><div class="hero-art" role="img" aria-label="An open reading space with a featured book"><div class="book-stack">Ideas<br>for a<br>better<br>every day</div><div class="art-note">A little reading. A lot of perspective.</div></div></div></section><section class="section wrap" id="categories"><div class="section-head"><div><span class="eyebrow">Find your next idea</span><h2>Explore by category</h2></div></div><div class="grid category-grid">${cats.map(c=>`<a class="category" href="/category/${encodeURIComponent(c)}"><i>${icon[c]}</i>${c}</a>`).join('')}</div></section><section class="section wrap" id="explore"><div class="section-head"><div><span class="eyebrow">Reader favorites</span><h2>Popular summaries</h2><p>Start with a book that meets you where you are.</p></div><a href="/explore">View all →</a></div><div class="grid">${books.slice(0,3).map(card).join('')}</div></section><section class="section wrap"><div class="section-head"><div><span class="eyebrow">Fresh perspectives</span><h2>Latest book summaries</h2></div></div><div class="grid">${books.slice().reverse().slice(0,3).map(card).join('')}</div></section><section class="section benefits" id="about"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Learning made useful</span><h2>Why GoThroughBooks?</h2><p>Good ideas deserve to travel beyond the page.</p></div></div><div class="grid">${[['Chapter-wise summaries:','Explore each chapter instead of relying on a brief overview of the entire book.'],['Discover new books:','Find books that match your interests before deciding to read or purchase them.'],['Revisit important ideas:','Refresh your understanding of books you have already read.'],['Learn at your own pace:','Read whenever you want, one chapter at a time.']].map(([h,p])=>`<div class="benefit"><i>✦</i><h3>${h}</h3><p class="muted">${p}</p></div>`).join('')}</div></div></section>${suggestionBox()}`}
+function categoryPage(name){let list=books.filter(b=>b.categories.includes(name));return `<div class="wrap page-hero"><span class="eyebrow">Browse category</span><h1>${name} Book Summaries</h1><p class="muted">Explore clear, practical ideas from books about ${name.toLowerCase()}.</p></div><section class="section wrap">${list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty"><h2>More summaries are on the way</h2><p>We’re building this collection thoughtfully. Check back soon for new ${name.toLowerCase()} reads.</p><a class="btn" href="/explore">Explore available books</a></div>`}</section>`}
+function categoriesPage(){return `<div class="wrap page-hero"><span class="eyebrow">Browse categories</span><h1>Explore by category</h1><p class="muted">Choose a subject to browse its available book summaries.</p></div><section class="section wrap"><div class="grid category-grid">${cats.map(c=>`<a class="category" href="/category/${encodeURIComponent(c)}"><i>${icon[c]}</i>${c}</a>`).join('')}</div></section>`}
+function aboutPage(){return `<div class="wrap page-hero"><span class="eyebrow">About GoThroughBooks</span>
     <h1>Hi, I'm Pranay</h1>
     <div style="max-width:72ch">
       <p>I started reading books a few months ago and realised how much I could learn from them. As I continued reading, I wanted to share what I learned and understood with others. That's how GoThroughBooks came to life.</p>
@@ -583,67 +583,16 @@ function buyBookSection(b){
 function chapterSummaries(b){if(!Array.isArray(b.chapters)||!b.chapters.length)return '<div class="placeholder">Chapter-wise notes will be added here as they are prepared.</div>';return b.chapters.map((chapter,index)=>{const content=chapter.content||`<p>${escapeHtml(chapter.summary||'')}</p>`;const application=typeof chapter.practicalApplication==='string'?chapter.practicalApplication.trim():'';const hasApplication=application.length>0;return `<section class="chapter-summary" id="chapter-${index+1}"><h3>${escapeHtml(chapter.title||'Chapter')}</h3>${content}${hasApplication?`<aside class="practical-application"><h4>Practical Application</h4>${application?`<p>${escapeHtml(application)}</p>`:''}</aside>`:''}</section>`}).join('')}
 function bookPage(b){
   if (b.comingSoon) {
-    document.title = `${b.title} — Coming Soon | GoThroughBooks`;
     return `<section class="wrap page-hero"><span class="eyebrow">Coming Soon</span><h1>${b.title}</h1><p class="muted">By ${b.author}</p><a class="btn" href="/explore">Explore Books</a></section>`;
   }
-  document.title=`${b.title} Summary by ${b.author} | GoThroughBooks`;let rel=books.filter(x=>x.slug!==b.slug&&x.categories.some(c=>b.categories.includes(c)));const route=summaryPath(b);const chapterLinks=(b.chapters||[]).map((chapter,index)=>`<a class="toc-chapter" href="${route}" data-section="chapter-${index+1}">${b.sectionLabel||'Chapter'} ${index+1}</a>`).join('');const chapterToc=`<a href="${route}" data-section="chapters">Chapter-wise Summary</a>${chapterLinks?`<div class="toc-subitems">${chapterLinks}</div>`:''}`;const introduction=b.introduction||"<p>"+escapeHtml(b.desc)+"</p>";const introLink=`<a href="${route}" data-section="intro">Introduction</a>`;const introSection=`<section id="intro"><h2>Introduction</h2>${introduction}</section>`;return `<div class="wrap page-hero"><div class="muted"><a href="/">Home</a> / <a href="/category/${encodeURIComponent(b.categories[0])}">${b.categories[0]}</a> / ${summaryTitle(b)}</div></div><section class="wrap article-layout"><aside class="toc">
+  let rel=books.filter(x=>x.slug!==b.slug&&x.categories.some(c=>b.categories.includes(c)));const route=summaryPath(b);const chapterLinks=(b.chapters||[]).map((chapter,index)=>`<a class="toc-chapter" href="${route}#chapter-${index+1}" data-section="chapter-${index+1}">${b.sectionLabel||'Chapter'} ${index+1}</a>`).join('');const chapterToc=`<a href="${route}#chapters" data-section="chapters">Chapter-wise Summary</a>${chapterLinks?`<div class="toc-subitems">${chapterLinks}</div>`:''}`;const introduction=b.introduction||"<p>"+escapeHtml(b.desc)+"</p>";const introLink=`<a href="${route}#intro" data-section="intro">Introduction</a>`;const introSection=`<section id="intro"><h2>Introduction</h2>${introduction}</section>`;return `<div class="wrap page-hero"><div class="muted"><a href="/">Home</a> / <a href="/category/${encodeURIComponent(b.categories[0])}">${b.categories[0]}</a> / ${summaryTitle(b)}</div></div><section class="wrap article-layout"><aside class="toc">
     <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="summary-links">On this page<span class="reading-position"></span></button>
-    <div id="summary-links"><b>On this page</b>${introLink}${chapterToc}<a href="${route}" data-section="buy-book">Buy the Book</a></div></aside><article class="article"><span class="eyebrow">${b.categories.join(' · ')}</span><h1>${summaryTitle(b)}</h1><p class="muted">By ${b.author}</p>${cover(b)}${introSection}<section id="chapters"><h2>Chapter-wise Summary</h2>${chapterSummaries(b)}</section>${buyBookSection(b)}</article></section><section class="section wrap"><div class="section-head"><h2>Related summaries</h2></div><div class="grid">${rel.length?rel.map(card).join(''):'<p class="muted">More related books coming soon.</p>'}</div></section>`}
-const localFile = location.protocol === 'file:';
-const app = document.getElementById('app');
-let currentBook = null;
-history.scrollRestoration = 'manual';
+    <div id="summary-links"><b>On this page</b>${introLink}${chapterToc}<a href="${route}#buy-book" data-section="buy-book">Buy the Book</a></div></aside><article class="article"><span class="eyebrow">${b.categories.join(' · ')}</span><h1>${summaryTitle(b)}</h1><p class="muted">By ${b.author}</p>${cover(b)}${introSection}<section id="chapters"><h2>Chapter-wise Summary</h2>${chapterSummaries(b)}</section>${buyBookSection(b)}</article></section><section class="section wrap"><div class="section-head"><h2>Related summaries</h2></div><div class="grid">${rel.length?rel.map(card).join(''):'<p class="muted">More related books coming soon.</p>'}</div></section>`}
+function searchPage(query){let q=query.toLowerCase();let found=books.filter(b=>(summaryTitle(b)+' '+b.author+' '+b.categories.join(' ')+' '+b.desc).toLowerCase().includes(q));return `<div class="wrap page-hero"><span class="eyebrow">Search</span><h1>Results for “${escapeHtml(query)}”</h1></div><section class="section wrap">${found.length?`<div class="grid">${found.map(card).join('')}</div>`:'<div class="empty">No matches found. Try a book title, author, category, or keyword.</div>'}</section>`}
+function notFound(){return `<section class="wrap page-hero"><h1>We couldn’t find that page.</h1><p><a class="btn" href="/">Return home</a></p></section>`}
 
-function pageURL(path) {
-  if (!localFile) return path;
-  return path === '/' ? 'index.html' : 'index.html?page=' + encodeURIComponent(path);
-}
-
-function currentPath() {
-  return localFile ? new URLSearchParams(location.search).get('page') || '/' : location.pathname + location.search;
-}
-
-function navigate(path) {
-  if (path !== currentPath()) history.pushState(null, '', pageURL(path));
-  render();
-}
-
-function render() {
-  // Upgrade bookmarks from the original hash router.
-  if (location.hash) {
-    const old = location.hash.slice(1).replace(/^book\//, '');
-    const path = old === 'home' ? '/' : '/' + old;
-    history.replaceState(null, '', pageURL(path.startsWith('//') ? '/' : path));
-  }
-  // Resolve preview routes without inheriting the Windows drive letter.
-  const url = new URL(currentPath(), localFile ? 'https://preview.invalid/' : location.origin);
-  const route = url.pathname.slice(1).replace(/\/$/, '');
-  const [slug, section, extra] = route.split('/');
-  const book = books.find(b => b.slug === slug || summaryPath(b) === '/' + slug);
-  let target;
-  if (book && extra === undefined) {
-    // Keep the original section as a scroll target when upgrading old bookmarks.
-    if (url.pathname !== summaryPath(book)) {
-      history.replaceState(null, '', pageURL(summaryPath(book) + url.search));
-    }
-    if (currentBook !== book) app.innerHTML = bookPage(book);
-    currentBook = book;
-    if (section) {
-      const element = document.getElementById(section);
-      if (element?.matches('.article section[id]')) target = element;
-    }
-  } else {
-    currentBook = null;
-    if (!route) app.innerHTML = home();
-    else if (route.startsWith('category/')) {
-      const category = cats.find(c => encodeURIComponent(c) === route.slice(9));
-      app.innerHTML = category ? categoryPage(category) : notFound();
-    } else if (route === 'categories') app.innerHTML = categoriesPage();
-    else if (route === 'about') app.innerHTML = aboutPage();
-    else if (route === 'search') app.innerHTML = searchPage(url.searchParams.get('q') || '');
-    else if (route === 'contact') {
-      document.title = 'Contact | GoThroughBooks';
-      app.innerHTML = `<div class="wrap page-hero"><h1>Contact</h1>
+function contactPage() {
+  return `<div class="wrap page-hero"><h1>Contact</h1>
         <a href="mailto:gothroughbooks@pranayrajbhandari.com.np" style="display:inline-flex;align-items:center;gap:.5em;max-width:100%">
           <svg aria-hidden="true" width="1.2em" height="1.2em" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
             <rect x="2" y="4" width="20" height="16" rx="3"/>
@@ -651,159 +600,257 @@ function render() {
           </svg>
           <span style="overflow-wrap:anywhere">gothroughbooks@pranayrajbhandari.com.np</span>
         </a></div>${suggestionBox()}`;
-    } else if (route === 'explore') {
-      document.title = 'Explore Books | GoThroughBooks';
-      app.innerHTML = `<div class="wrap page-hero"><span class="eyebrow">The library</span><h1>Explore book summaries</h1></div><section class="section wrap"><div class="grid">${books.map(card).join('')}</div></section>`;
-    } else if (route === 'privacy' || route === 'terms') {
-      document.title = (route === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions') + ' | GoThroughBooks';
-      app.innerHTML = route === 'privacy' ? privacyPage() : termsPage();
-    } else app.innerHTML = notFound();
-  }
-  if (localFile) {
-    document.querySelectorAll('a[href^="/"]').forEach(a => a.setAttribute('href', pageURL(a.getAttribute('href'))));
-  }
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === pageURL('/' + route)));
-  closeNavigation();
-  closeContents();
-  updateCompactLayout();
-  if (target) target.scrollIntoView({block:'start'});
-  else window.scrollTo(0, 0);
 }
 
-const compactLayout = window.matchMedia('(max-width: 850px)');
-const navToggle = document.querySelector('.menu-toggle');
-
-function closeContents() {
-  document.querySelector('.toc-toggle')?.setAttribute('aria-expanded', 'false');
+function explorePage() {
+  return `<div class="wrap page-hero"><span class="eyebrow">The library</span><h1>Explore book summaries</h1></div><section class="section wrap"><div class="grid">${books.map(card).join('')}</div></section>`;
 }
 
-function closeNavigation() {
-  document.querySelectorAll('.nav, .drop-menu').forEach(menu => menu.classList.remove('open'));
-  document.querySelectorAll('.menu-toggle, .drop-toggle').forEach(btn => btn.setAttribute('aria-expanded','false'));
+function categoryLinks() {
+  return cats.map(c=>`<a href="/category/${encodeURIComponent(c)}">${c}</a>`).join("");
 }
 
-// Track only the visible mobile reader. No scroll listeners on desktop or other pages.
-let stopTracking;
-function updateCompactLayout() {
-  const compact = compactLayout.matches;
-  const actions = document.querySelector('.hero .actions');
-  if (actions) {
-    actions.firstElementChild.textContent = compact ? 'Explore Summaries' : 'Explore Book Summaries';
-    actions.lastElementChild.textContent = compact ? 'Categories' : 'Browse Categories';
+// The build and browser share this route list, titles, and content renderers.
+const pages = new Map();
+function addPage(path, title, html, listed = true, book = null) {
+  if (pages.has(path)) throw new Error('Duplicate page: ' + path);
+  pages.set(path, { path, title, html, listed, book });
+}
+addPage('/', 'GoThroughBooks — Read Less. Understand More.', home);
+addPage('/explore', 'Explore Books | GoThroughBooks', explorePage);
+addPage('/categories', 'Book Summary Categories | GoThroughBooks', categoriesPage);
+addPage('/about', 'About GoThroughBooks', aboutPage);
+addPage('/contact', 'Contact | GoThroughBooks', contactPage);
+addPage('/privacy', 'Privacy Policy | GoThroughBooks', privacyPage);
+addPage('/terms', 'Terms and Conditions | GoThroughBooks', termsPage);
+addPage('/search', 'Search results | GoThroughBooks', query => searchPage(query || ''), false);
+
+function published(book) {
+  return !book.comingSoon && book.chapters?.length > 0;
+}
+for (const name of cats) {
+  const useful = books.some(b => published(b) && b.categories.includes(name));
+  addPage('/category/' + encodeURIComponent(name), name + ' Book Summaries | GoThroughBooks', () => categoryPage(name), useful);
+}
+for (const book of books) {
+  const title = book.comingSoon ? book.title + ' — Coming Soon' : summaryTitle(book) + ' by ' + book.author;
+  addPage(summaryPath(book), title + ' | GoThroughBooks', () => bookPage(book), published(book), book);
+}
+const missing = { title: 'Page not found | GoThroughBooks', html: notFound };
+
+if (typeof document === 'undefined') {
+  module.exports = { pages, missing, categoryLinks, escapeHtml };
+} else {
+  startBrowser();
+}
+
+function startBrowser() {
+  const localFile = location.protocol === 'file:';
+  const app = document.getElementById('app');
+  const site = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).url;
+  let currentBook = null;
+  history.scrollRestoration = 'manual';
+
+  function pageURL(path) {
+    if (!localFile) return path;
+    return path === '/' ? 'index.html' : 'index.html?page=' + encodeURIComponent(path);
   }
-  const crumbs = document.querySelector('.page-hero .muted');
-  if (currentBook && !currentBook.comingSoon && crumbs) {
-    crumbs.lastChild.textContent = compact ? '' : ' / ' + summaryTitle(currentBook);
+
+  function currentPath() {
+    return localFile ? new URLSearchParams(location.search).get('page') || '/' : location.pathname + location.search;
   }
-  stopTracking?.();
-  const label = document.querySelector('.reading-position');
-  if (!compactLayout.matches || !label) return;
-  const items = Array.from(document.querySelectorAll('#summary-links a[data-section]'),
-    link => ({link, section: document.getElementById(link.dataset.section)}))
-    .filter(item => item.section);
-  const toc = label.closest('.toc');
-  let current, frame;
-  function update() {
-    frame = null;
-    const edge = toc.getBoundingClientRect().bottom + 32;
-    let lo = 0, hi = items.length;
-    while (lo < hi) {
-      const mid = (lo + hi) >> 1;
-      if (items[mid].section.getBoundingClientRect().top <= edge) lo = mid + 1;
-      else hi = mid;
+
+  function navigate(path) {
+    if (path !== currentPath()) history.pushState(null, '', pageURL(path));
+    render();
+  }
+
+  function render() {
+    // Preserve old hash bookmarks and strip chapter fragments after scrolling.
+    const hash = location.hash.slice(1);
+    let path = currentPath();
+    if (hash && path === '/') {
+      path = hash === 'home' ? '/' : '/' + hash.replace(/^book\//, '');
+      if (path.startsWith('//')) path = '/';
     }
-    const next = items[lo - 1]?.link;
-    if (next === current) return;
-    current?.removeAttribute('aria-current');
-    current = next;
-    current?.setAttribute('aria-current','location');
-    label.textContent = current?.dataset.section === 'chapters' ? 'Chapters' : current?.textContent || '';
-  }
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule);
-  schedule();
-  stopTracking = () => {
-    window.removeEventListener('scroll',schedule);
-    window.removeEventListener('resize',schedule);
-    cancelAnimationFrame(frame);
-    current?.removeAttribute('aria-current');
-    label.textContent = '';
-    stopTracking = null;
-  };
-}
-
-compactLayout.addEventListener('change', () => {
-  updateCompactLayout();
-  closeContents();
-  closeNavigation();
-});
-
-document.addEventListener('keydown', event => {
-  if (!compactLayout.matches || event.key !== 'Escape') return;
-  const contents = document.querySelector('.toc-toggle[aria-expanded="true"]');
-  if (contents) {
-    closeContents();
-    contents.focus();
-  } else if (navToggle.getAttribute('aria-expanded') === 'true') {
-    closeNavigation();
-    navToggle.focus();
-  }
-});
-
-document.addEventListener('click', event => {
-  if (compactLayout.matches) {
-    if (!event.target.closest('.nav, .menu-toggle')) closeNavigation();
-    const toggle = event.target.closest('.toc-toggle');
-    if (toggle) {
-      const opening = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', opening);
-      if (opening) {
-        const panel = toggle.nextElementSibling;
-        if (panel.getBoundingClientRect().bottom > window.innerHeight) {
-          toggle.closest('.article-layout').scrollIntoView({block:'start'});
-        }
-        const active = panel.querySelector('[aria-current]');
-        panel.scrollTop = active ? active.offsetTop - (panel.clientHeight - active.offsetHeight) / 2 : 0;
+    const url = new URL(path, site);
+    let route = url.pathname.replace(/\/$/, '') || '/';
+    let section = url.hash.slice(1) || hash;
+    const [slug, part, extra] = route.slice(1).split('/');
+    const legacyBook = books.find(b => b.slug === slug || summaryPath(b) === '/' + slug);
+    if (legacyBook && extra === undefined && (!part || /^(intro|about-book|chapters|buy-book|chapter-[1-9]\d*)$/.test(part))) {
+      route = summaryPath(legacyBook);
+      section = part || section;
+    }
+    // A server error document must not turn an unknown nested URL into a book.
+    const serverError = app.dataset.page === '404';
+    const page = !serverError && pages.get(route) || missing;
+    if (page.path && (location.hash || route !== url.pathname)) {
+      history.replaceState(null, '', pageURL(route + url.search));
+    }
+    document.title = page.title;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (page.path) {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.append(canonical);
       }
+      canonical.href = new URL(page.path, site).href;
+    } else canonical?.remove();
+
+    // Keep server-rendered markup on first load, then reuse the same renderer for navigation.
+    const initial = app.dataset.page === (page.path || '404');
+    delete app.dataset.page;
+    if ((!initial || route === '/search') && !(currentBook && currentBook === page.book)) {
+      app.innerHTML = page.html(url.searchParams.get('q'));
+    }
+    currentBook = page.book || null;
+    if (localFile) {
+      document.querySelectorAll('a[href^="/"]').forEach(a => a.setAttribute('href', pageURL(a.getAttribute('href'))));
+    }
+    document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === pageURL(route)));
+    closeNavigation();
+    closeContents();
+    updateCompactLayout();
+    const target = currentBook && section && document.getElementById(section);
+    if (target && target.matches('.article section[id]')) target.scrollIntoView({block:'start'});
+    else window.scrollTo(0, 0);
+  }
+
+  const compactLayout = window.matchMedia('(max-width: 850px)');
+  const navToggle = document.querySelector('.menu-toggle');
+
+  function closeContents() {
+    document.querySelector('.toc-toggle')?.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeNavigation() {
+    document.querySelectorAll('.nav, .drop-menu').forEach(menu => menu.classList.remove('open'));
+    document.querySelectorAll('.menu-toggle, .drop-toggle').forEach(btn => btn.setAttribute('aria-expanded','false'));
+  }
+
+  // Track only the visible mobile reader. No scroll listeners on desktop or other pages.
+  let stopTracking;
+  function updateCompactLayout() {
+    const compact = compactLayout.matches;
+    const actions = document.querySelector('.hero .actions');
+    if (actions) {
+      actions.firstElementChild.textContent = compact ? 'Explore Summaries' : 'Explore Book Summaries';
+      actions.lastElementChild.textContent = compact ? 'Categories' : 'Browse Categories';
+    }
+    const crumbs = document.querySelector('.page-hero .muted');
+    if (currentBook && !currentBook.comingSoon && crumbs) {
+      crumbs.lastChild.textContent = compact ? '' : ' / ' + summaryTitle(currentBook);
+    }
+    stopTracking?.();
+    const label = document.querySelector('.reading-position');
+    if (!compactLayout.matches || !label) return;
+    const items = Array.from(document.querySelectorAll('#summary-links a[data-section]'),
+      link => ({link, section: document.getElementById(link.dataset.section)}))
+      .filter(item => item.section);
+    const toc = label.closest('.toc');
+    let current, frame;
+    function update() {
+      frame = null;
+      const edge = toc.getBoundingClientRect().bottom + 32;
+      let lo = 0, hi = items.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (items[mid].section.getBoundingClientRect().top <= edge) lo = mid + 1;
+        else hi = mid;
+      }
+      const next = items[lo - 1]?.link;
+      if (next === current) return;
+      current?.removeAttribute('aria-current');
+      current = next;
+      current?.setAttribute('aria-current','location');
+      label.textContent = current?.dataset.section === 'chapters' ? 'Chapters' : current?.textContent || '';
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    schedule();
+    stopTracking = () => {
+      window.removeEventListener('scroll',schedule);
+      window.removeEventListener('resize',schedule);
+      cancelAnimationFrame(frame);
+      current?.removeAttribute('aria-current');
+      label.textContent = '';
+      stopTracking = null;
+    };
+  }
+
+  compactLayout.addEventListener('change', () => {
+    updateCompactLayout();
+    closeContents();
+    closeNavigation();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (!compactLayout.matches || event.key !== 'Escape') return;
+    const contents = document.querySelector('.toc-toggle[aria-expanded="true"]');
+    if (contents) {
+      closeContents();
+      contents.focus();
+    } else if (navToggle.getAttribute('aria-expanded') === 'true') {
+      closeNavigation();
+      navToggle.focus();
+    }
+  });
+
+  document.addEventListener('click', event => {
+    if (compactLayout.matches) {
+      if (!event.target.closest('.nav, .menu-toggle')) closeNavigation();
+      const toggle = event.target.closest('.toc-toggle');
+      if (toggle) {
+        const opening = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', opening);
+        if (opening) {
+          const panel = toggle.nextElementSibling;
+          if (panel.getBoundingClientRect().bottom > window.innerHeight) {
+            toggle.closest('.article-layout').scrollIntoView({block:'start'});
+          }
+          const active = panel.querySelector('[aria-current]');
+          panel.scrollTop = active ? active.offsetTop - (panel.clientHeight - active.offsetHeight) / 2 : 0;
+        }
+        return;
+      }
+      if (!event.target.closest('.toc') || event.target.closest('a[data-section]')) closeContents();
+    }
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download')) return;
+    const href = link.getAttribute('href');
+    if (localFile ? !href.startsWith('index.html') : !/^\/(?!\/)/.test(href)) return;
+    event.preventDefault();
+    if (link.dataset.section) {
+      document.getElementById(link.dataset.section)?.scrollIntoView({block:'start'});
       return;
     }
-    if (!event.target.closest('.toc') || event.target.closest('a[data-section]')) closeContents();
-  }
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest('a[href]');
-  if (!link || link.target || link.hasAttribute('download')) return;
-  const href = link.getAttribute('href');
-  if (localFile ? !href.startsWith('index.html') : !/^\/(?!\/)/.test(href)) return;
-  event.preventDefault();
-  if (link.dataset.section) {
-    document.getElementById(link.dataset.section)?.scrollIntoView({block:'start'});
-    return;
-  }
-  navigate(localFile ? new URL(link.href).searchParams.get('page') || '/' : href);
-});
-window.addEventListener('popstate', render);
-window.addEventListener('hashchange', () => { if (location.hash) render(); });
+    navigate(localFile ? new URL(link.href).searchParams.get('page') || '/' : href);
+  });
+  window.addEventListener('popstate', render);
+  window.addEventListener('hashchange', () => { if (location.hash) render(); });
 
-function searchPage(query){let q=query.toLowerCase();let found=books.filter(b=>(summaryTitle(b)+' '+b.author+' '+b.categories.join(' ')+' '+b.desc).toLowerCase().includes(q));document.title='Search results | GoThroughBooks';return `<div class="wrap page-hero"><span class="eyebrow">Search</span><h1>Results for “${escapeHtml(query)}”</h1></div><section class="section wrap">${found.length?`<div class="grid">${found.map(card).join('')}</div>`:'<div class="empty">No matches found. Try a book title, author, category, or keyword.</div>'}</section>`}
-function notFound(){document.title='Page not found | GoThroughBooks';return `<section class="wrap page-hero"><h1>We couldn’t find that page.</h1><p><a class="btn" href="/">Return home</a></p></section>`}
+  navToggle.addEventListener('click', () => {
+    if (navToggle.getAttribute('aria-expanded') === 'true') return closeNavigation();
+    document.querySelector('.nav').classList.add('open');
+    navToggle.setAttribute('aria-expanded', 'true');
+  });
+  document.querySelector("#category-menu").innerHTML=categoryLinks();
+  document.querySelector('.drop button').addEventListener('click',e=>{let m=document.querySelector('.drop-menu'),open=m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open)});
+  document.querySelector('.search').addEventListener('submit', event => {
+    event.preventDefault();
+    navigate('/search?q=' + encodeURIComponent(event.currentTarget.querySelector('input').value.trim()));
+  });
+  render();
+  document.addEventListener('submit',async e=>{if(e.target.id==='suggestion-form'){e.preventDefault();const form=e.target,button=form.querySelector('button'),status=form.querySelector('.form-note');button.disabled=true;button.textContent='Sending…';status.textContent='Sending your suggestion…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Submission failed');form.reset();status.textContent='Thanks! Your suggestion has been submitted.';status.classList.remove('error');}catch(error){status.textContent='We could not submit your suggestion. Please try again.';status.classList.add('error');}finally{button.disabled=false;button.textContent='Send suggestions';}}});
+  document.addEventListener('submit',e=>{if(e.target.id==='newsletter'){e.preventDefault();e.target.innerHTML='<p>Thanks for your interest. Newsletter signup will be enabled when the mailing service is connected.</p>'}});
+}
 
-navToggle.addEventListener('click', () => {
-  if (navToggle.getAttribute('aria-expanded') === 'true') return closeNavigation();
-  document.querySelector('.nav').classList.add('open');
-  navToggle.setAttribute('aria-expanded', 'true');
-});
-document.querySelector("#category-menu").innerHTML=cats.map(c=>`<a href="/category/${encodeURIComponent(c)}">${c}</a>`).join("");
-document.querySelector('.drop button').addEventListener('click',e=>{let m=document.querySelector('.drop-menu'),open=m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open)});
-document.querySelector('.search').addEventListener('submit', event => {
-  event.preventDefault();
-  navigate('/search?q=' + encodeURIComponent(event.currentTarget.querySelector('input').value.trim()));
-});
-render();
-document.addEventListener('submit',async e=>{if(e.target.id==='suggestion-form'){e.preventDefault();const form=e.target,button=form.querySelector('button'),status=form.querySelector('.form-note');button.disabled=true;button.textContent='Sending…';status.textContent='Sending your suggestion…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Submission failed');form.reset();status.textContent='Thanks! Your suggestion has been submitted.';status.classList.remove('error');}catch(error){status.textContent='We could not submit your suggestion. Please try again.';status.classList.add('error');}finally{button.disabled=false;button.textContent='Send suggestions';}}});
-document.addEventListener('submit',e=>{if(e.target.id==='newsletter'){e.preventDefault();e.target.innerHTML='<p>Thanks for your interest. Newsletter signup will be enabled when the mailing service is connected.</p>'}});
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function privacyPage() {
