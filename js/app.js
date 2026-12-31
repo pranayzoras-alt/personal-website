@@ -586,7 +586,9 @@ function bookPage(b){
     document.title = `${b.title} — Coming Soon | GoThroughBooks`;
     return `<section class="wrap page-hero"><span class="eyebrow">Coming Soon</span><h1>${b.title}</h1><p class="muted">By ${b.author}</p><a class="btn" href="/explore">Explore Books</a></section>`;
   }
-  document.title=`${b.title} Summary by ${b.author} | GoThroughBooks`;let rel=books.filter(x=>x.slug!==b.slug&&x.categories.some(c=>b.categories.includes(c)));const route=summaryPath(b);const chapterLinks=(b.chapters||[]).map((chapter,index)=>`<a class="toc-chapter" href="${route}" data-section="chapter-${index+1}">${b.sectionLabel||'Chapter'} ${index+1}</a>`).join('');const chapterToc=`<a href="${route}" data-section="chapters">Chapter-wise Summary</a>${chapterLinks?`<div class="toc-subitems">${chapterLinks}</div>`:''}`;const introduction=b.introduction||"<p>"+escapeHtml(b.desc)+"</p>";const introLink=`<a href="${route}" data-section="intro">Introduction</a>`;const introSection=`<section id="intro"><h2>Introduction</h2>${introduction}</section>`;return `<div class="wrap page-hero"><div class="muted"><a href="/">Home</a> / <a href="/category/${encodeURIComponent(b.categories[0])}">${b.categories[0]}</a> / ${summaryTitle(b)}</div></div><section class="wrap article-layout"><aside class="toc"><b>On this page</b>${introLink}${chapterToc}<a href="${route}" data-section="buy-book">Buy the Book</a></aside><article class="article"><span class="eyebrow">${b.categories.join(' · ')}</span><h1>${summaryTitle(b)}</h1><p class="muted">By ${b.author}</p>${cover(b)}${introSection}<section id="chapters"><h2>Chapter-wise Summary</h2>${chapterSummaries(b)}</section>${buyBookSection(b)}</article></section><section class="section wrap"><div class="section-head"><h2>Related summaries</h2></div><div class="grid">${rel.length?rel.map(card).join(''):'<p class="muted">More related books coming soon.</p>'}</div></section>`}
+  document.title=`${b.title} Summary by ${b.author} | GoThroughBooks`;let rel=books.filter(x=>x.slug!==b.slug&&x.categories.some(c=>b.categories.includes(c)));const route=summaryPath(b);const chapterLinks=(b.chapters||[]).map((chapter,index)=>`<a class="toc-chapter" href="${route}" data-section="chapter-${index+1}">${b.sectionLabel||'Chapter'} ${index+1}</a>`).join('');const chapterToc=`<a href="${route}" data-section="chapters">Chapter-wise Summary</a>${chapterLinks?`<div class="toc-subitems">${chapterLinks}</div>`:''}`;const introduction=b.introduction||"<p>"+escapeHtml(b.desc)+"</p>";const introLink=`<a href="${route}" data-section="intro">Introduction</a>`;const introSection=`<section id="intro"><h2>Introduction</h2>${introduction}</section>`;return `<div class="wrap page-hero"><div class="muted"><a href="/">Home</a> / <a href="/category/${encodeURIComponent(b.categories[0])}">${b.categories[0]}</a> / ${summaryTitle(b)}</div></div><section class="wrap article-layout"><aside class="toc">
+    <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="summary-links">On this page<span class="reading-position"></span></button>
+    <div id="summary-links"><b>On this page</b>${introLink}${chapterToc}<a href="${route}" data-section="buy-book">Buy the Book</a></div></aside><article class="article"><span class="eyebrow">${b.categories.join(' · ')}</span><h1>${summaryTitle(b)}</h1><p class="muted">By ${b.author}</p>${cover(b)}${introSection}<section id="chapters"><h2>Chapter-wise Summary</h2>${chapterSummaries(b)}</section>${buyBookSection(b)}</article></section><section class="section wrap"><div class="section-head"><h2>Related summaries</h2></div><div class="grid">${rel.length?rel.map(card).join(''):'<p class="muted">More related books coming soon.</p>'}</div></section>`}
 const localFile = location.protocol === 'file:';
 const app = document.getElementById('app');
 let currentBook = null;
@@ -661,13 +663,115 @@ function render() {
     document.querySelectorAll('a[href^="/"]').forEach(a => a.setAttribute('href', pageURL(a.getAttribute('href'))));
   }
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === pageURL('/' + route)));
-  document.querySelectorAll('.nav, .drop-menu').forEach(menu => menu.classList.remove('open'));
-  document.querySelectorAll('.menu-toggle, .drop-toggle').forEach(btn => btn.setAttribute('aria-expanded','false'));
+  closeNavigation();
+  closeContents();
+  updateCompactLayout();
   if (target) target.scrollIntoView({block:'start'});
   else window.scrollTo(0, 0);
 }
 
+const compactLayout = window.matchMedia('(max-width: 850px)');
+const navToggle = document.querySelector('.menu-toggle');
+
+function closeContents() {
+  document.querySelector('.toc-toggle')?.setAttribute('aria-expanded', 'false');
+}
+
+function closeNavigation() {
+  document.querySelectorAll('.nav, .drop-menu').forEach(menu => menu.classList.remove('open'));
+  document.querySelectorAll('.menu-toggle, .drop-toggle').forEach(btn => btn.setAttribute('aria-expanded','false'));
+}
+
+// Track only the visible mobile reader. No scroll listeners on desktop or other pages.
+let stopTracking;
+function updateCompactLayout() {
+  const compact = compactLayout.matches;
+  const actions = document.querySelector('.hero .actions');
+  if (actions) {
+    actions.firstElementChild.textContent = compact ? 'Explore Summaries' : 'Explore Book Summaries';
+    actions.lastElementChild.textContent = compact ? 'Categories' : 'Browse Categories';
+  }
+  const crumbs = document.querySelector('.page-hero .muted');
+  if (currentBook && !currentBook.comingSoon && crumbs) {
+    crumbs.lastChild.textContent = compact ? '' : ' / ' + summaryTitle(currentBook);
+  }
+  stopTracking?.();
+  const label = document.querySelector('.reading-position');
+  if (!compactLayout.matches || !label) return;
+  const items = Array.from(document.querySelectorAll('#summary-links a[data-section]'),
+    link => ({link, section: document.getElementById(link.dataset.section)}))
+    .filter(item => item.section);
+  const toc = label.closest('.toc');
+  let current, frame;
+  function update() {
+    frame = null;
+    const edge = toc.getBoundingClientRect().bottom + 32;
+    let lo = 0, hi = items.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (items[mid].section.getBoundingClientRect().top <= edge) lo = mid + 1;
+      else hi = mid;
+    }
+    const next = items[lo - 1]?.link;
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    current = next;
+    current?.setAttribute('aria-current','location');
+    label.textContent = current?.dataset.section === 'chapters' ? 'Chapters' : current?.textContent || '';
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  schedule();
+  stopTracking = () => {
+    window.removeEventListener('scroll',schedule);
+    window.removeEventListener('resize',schedule);
+    cancelAnimationFrame(frame);
+    current?.removeAttribute('aria-current');
+    label.textContent = '';
+    stopTracking = null;
+  };
+}
+
+compactLayout.addEventListener('change', () => {
+  updateCompactLayout();
+  closeContents();
+  closeNavigation();
+});
+
+document.addEventListener('keydown', event => {
+  if (!compactLayout.matches || event.key !== 'Escape') return;
+  const contents = document.querySelector('.toc-toggle[aria-expanded="true"]');
+  if (contents) {
+    closeContents();
+    contents.focus();
+  } else if (navToggle.getAttribute('aria-expanded') === 'true') {
+    closeNavigation();
+    navToggle.focus();
+  }
+});
+
 document.addEventListener('click', event => {
+  if (compactLayout.matches) {
+    if (!event.target.closest('.nav, .menu-toggle')) closeNavigation();
+    const toggle = event.target.closest('.toc-toggle');
+    if (toggle) {
+      const opening = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', opening);
+      if (opening) {
+        const panel = toggle.nextElementSibling;
+        if (panel.getBoundingClientRect().bottom > window.innerHeight) {
+          toggle.closest('.article-layout').scrollIntoView({block:'start'});
+        }
+        const active = panel.querySelector('[aria-current]');
+        panel.scrollTop = active ? active.offsetTop - (panel.clientHeight - active.offsetHeight) / 2 : 0;
+      }
+      return;
+    }
+    if (!event.target.closest('.toc') || event.target.closest('a[data-section]')) closeContents();
+  }
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href]');
   if (!link || link.target || link.hasAttribute('download')) return;
@@ -686,7 +790,11 @@ window.addEventListener('hashchange', () => { if (location.hash) render(); });
 function searchPage(query){let q=query.toLowerCase();let found=books.filter(b=>(summaryTitle(b)+' '+b.author+' '+b.categories.join(' ')+' '+b.desc).toLowerCase().includes(q));document.title='Search results | GoThroughBooks';return `<div class="wrap page-hero"><span class="eyebrow">Search</span><h1>Results for “${escapeHtml(query)}”</h1></div><section class="section wrap">${found.length?`<div class="grid">${found.map(card).join('')}</div>`:'<div class="empty">No matches found. Try a book title, author, category, or keyword.</div>'}</section>`}
 function notFound(){document.title='Page not found | GoThroughBooks';return `<section class="wrap page-hero"><h1>We couldn’t find that page.</h1><p><a class="btn" href="/">Return home</a></p></section>`}
 
-document.querySelector('.menu-toggle').addEventListener('click',e=>{let nav=document.querySelector('.nav'),open=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open)});
+navToggle.addEventListener('click', () => {
+  if (navToggle.getAttribute('aria-expanded') === 'true') return closeNavigation();
+  document.querySelector('.nav').classList.add('open');
+  navToggle.setAttribute('aria-expanded', 'true');
+});
 document.querySelector("#category-menu").innerHTML=cats.map(c=>`<a href="/category/${encodeURIComponent(c)}">${c}</a>`).join("");
 document.querySelector('.drop button').addEventListener('click',e=>{let m=document.querySelector('.drop-menu'),open=m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open)});
 document.querySelector('.search').addEventListener('submit', event => {
